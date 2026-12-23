@@ -28,7 +28,7 @@ const subscribeReducedMotion = (cb: () => void) => {
   return () => mq.removeEventListener("change", cb);
 };
 
-/** `action` (e.g. a button) is placed on the same bottom line as the caption and slide controls. */
+/** `action` (e.g. a button) is placed on the same bottom line as the slide controls. */
 export function HeroSlideshow({ slides, action }: { slides: Slide[]; action?: ReactNode }) {
   const [index, setIndex] = useState(0);
   const [loaded, setLoaded] = useState<Set<number>>(() => new Set([0, 1]));
@@ -85,19 +85,12 @@ export function HeroSlideshow({ slides, action }: { slides: Slide[]; action?: Re
         )}
       </div>
 
-      {/* Bottom bar: action on the left; caption and slide controls on the right, on one line */}
+      {/* Bottom bar: action on the left; slide controls on the right, on one line */}
       <div className="absolute inset-x-0 bottom-0 z-10 text-white">
         <div className="container-x flex flex-col-reverse items-stretch gap-6 pb-24 md:flex-row md:items-center md:justify-between md:gap-10 md:pb-10">
           <div>{action}</div>
           {/* On large screens, keep clear of the floating WhatsApp button (right 1.5rem, 3.5rem wide) */}
           <div className="flex min-w-0 items-center justify-end gap-6 lg:mr-[max(0px,calc(6rem-max(0px,(100vw-84rem)/2)-min(4vw,3rem)))]">
-            <p className="hidden min-w-0 truncate text-[0.68rem] tracking-[0.2em] text-white/80 uppercase md:block">
-              <span className="text-brand-light tabular-nums">
-                {String(index + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
-              </span>
-              <span className="mx-2 text-white/40">—</span>
-              {slides[index].caption}
-            </p>
             <div className="flex shrink-0 items-center gap-2">
               {slides.map((s, i) => (
                 <button

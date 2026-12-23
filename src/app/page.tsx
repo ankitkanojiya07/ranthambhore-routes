@@ -24,16 +24,10 @@ import { formatDate, listDocs } from "@/lib/content";
 // Home hero slideshow. `mobile` keeps the subject in frame when phones crop the photo tall.
 const heroSlides: Slide[] = [
   {
-    photo: "tigerOnTrail",
-    caption: "A tiger on a forest trail",
-    mobile: "60% 50%",
-    desktop: "50% 40%",
-  },
-  {
-    photo: "tigerLakeHills",
-    caption: "Along the lake shore, beneath the Ranthambore hills",
-    mobile: "33% 50%",
-    desktop: "50% 60%",
+    photo: "twoTigersRest",
+    caption: "A tiger walks towards the camera while another rests behind",
+    mobile: "54% 46%",
+    desktop: "52% 48%",
   },
   {
     photo: "jeepWithTigers",
@@ -42,15 +36,16 @@ const heroSlides: Slide[] = [
     desktop: "50% 55%",
   },
   {
+    photo: "tigerLakeHills",
+    caption: "Along the lake shore, beneath the Ranthambore hills",
+    mobile: "33% 50%",
+    desktop: "50% 60%",
+  },
+  {
     photo: "tigersFighting",
     caption: "Tigers sparring in a forest pool",
     mobile: "40% 50%",
     desktop: "50% 55%",
-  },
-  {
-    photo: "lakePavilion",
-    caption: "Old pavilions reflected in the park’s lakes",
-    mobile: "38% 50%",
   },
 ];
 
