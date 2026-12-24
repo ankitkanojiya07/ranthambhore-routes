@@ -4,8 +4,11 @@ export const legacyRedirects: [string, string][] = [
   ["/private-jeep-safari", "/safaris/jeep/private"],
   ["/shared-jeep-safari", "/safaris/jeep/shared"],
   ["/canter-safari", "/safaris/canter"],
-  ["/private-canter-safari", "/safaris/canter/private"],
-  ["/shared-canter-safari", "/safaris/canter/shared"],
+  ["/private-canter-safari", "/safaris/canter"],
+  ["/shared-canter-safari", "/safaris/canter"],
+  // Canter safaris are always shared, so the separate private / shared pages were merged.
+  ["/safaris/canter/private", "/safaris/canter"],
+  ["/safaris/canter/shared", "/safaris/canter"],
   ["/chambal-ghariyal-safari", "/safaris/chambal-boat"],
 
   ["/golden-triangle-tour-with-ranthambore", "/tours/golden-triangle-with-ranthambore"],

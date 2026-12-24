@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { BookingSteps } from "@/components/BookingSteps";
+import { GoodToKnow } from "@/components/GoodToKnow";
 import { ArtFigure, NumberedCards, OptionCompare, SideEnquiry, Timeline } from "@/components/SafariBlocks";
 import { RelatedRow } from "@/components/sections";
 import { FactsBar, FaqList, PageHero } from "@/components/ui";
@@ -32,7 +34,8 @@ export default async function SafariPage({ params }: PageProps<"/safaris/[slug]"
   if (!s) notFound();
 
   const others = safaris.filter((x) => x.slug !== s.slug);
-  const safariFaqs = [faqs[2], faqs[0], faqs[1], faqs[5], faqs[6]];
+  // The off-day and child-policy answers are shown in the "Before you book" block above the FAQ.
+  const safariFaqs = [faqs[2], faqs[0], faqs[1]];
 
   return (
     <>
@@ -97,6 +100,14 @@ export default async function SafariPage({ params }: PageProps<"/safaris/[slug]"
       {s.steps && <Timeline title={s.steps.title} intro={s.steps.intro} items={s.steps.items} photo={s.slug === "jeep" ? "jeepsAndTigers" : "tigerHills"} />}
 
       {s.options && <OptionCompare options={s.options} heading={`Private or shared ${s.name.toLowerCase()}?`} />}
+
+      {/* Forest Department permits and policies: not for the Chambal boat safari */}
+      {s.slug !== "chambal-boat" && (
+        <>
+          <GoodToKnow />
+          <BookingSteps />
+        </>
+      )}
 
       {s.slug !== "chambal-boat" && (
         <section className="py-20 md:py-24">

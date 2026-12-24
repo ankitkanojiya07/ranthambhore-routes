@@ -36,18 +36,18 @@ export default function ContactPage() {
 
       <section className="py-16 md:py-24">
         <div className="container-x grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
-          <div>
+          <div className="min-w-0">
             <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               {channels.map(({ icon: Icon, label, value, href, external }) => {
                 const inner = (
                   <>
                     <Icon width={22} height={22} className="text-brand-ink" />
                     <span className="mt-5 block text-[0.68rem] tracking-[0.2em] text-brand-ink uppercase">{label}</span>
-                    <span className="mt-1 block break-words font-display text-xl leading-snug">{value}</span>
+                    <span className="mt-1 block font-display text-xl leading-snug [overflow-wrap:anywhere]">{value}</span>
                   </>
                 );
                 return (
-                  <li key={label}>
+                  <li key={label} className="min-w-0">
                     {href ? (
                       <a
                         href={href}

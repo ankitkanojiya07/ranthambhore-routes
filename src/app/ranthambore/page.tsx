@@ -25,7 +25,7 @@ export default function RanthamboreHub() {
           <SectionHeading eyebrow="Explore the park" title="Get to know Ranthambore" />
           <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
             {ranthamborePages.map((p) => (
-              <Card key={p.href} href={p.href} photo={p.photo} title={p.title} text={p.blurb} cta="Read" />
+              <Card key={p.href} href={p.href} photo={p.photo} position={p.position} title={p.title} text={p.blurb} cta="Read" />
             ))}
             <Card href="/safaris/chambal-boat" photo="egret" title="Chambal Gharial Safari" text="A boat safari among gharials, river dolphins and birdlife on the Chambal River." cta="Read" />
           </div>

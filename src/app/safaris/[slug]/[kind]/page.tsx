@@ -5,7 +5,7 @@ import { NumberedCards, SideEnquiry, Timeline } from "@/components/SafariBlocks"
 import { RelatedRow } from "@/components/sections";
 import { PageHero } from "@/components/ui";
 import { photos } from "@/data/photos";
-import { getSafari, getVariant, safariVariants } from "@/data/safaris";
+import { getSafari, getVariant, safaris, safariVariants } from "@/data/safaris";
 
 export const dynamicParams = false;
 
@@ -30,7 +30,7 @@ export default async function SafariVariantPage({ params }: PageProps<"/safaris/
   const parent = getSafari(slug);
   if (!v || !parent) notFound();
   const sibling = safariVariants.find((x) => x.parent === v.parent && x.kind !== v.kind)!;
-  const other = safariVariants.filter((x) => x.parent !== v.parent && x.kind === v.kind)[0];
+  const other = safaris.find((x) => x.slug === "canter");
 
   return (
     <>
@@ -80,7 +80,7 @@ export default async function SafariVariantPage({ params }: PageProps<"/safaris/
         items={[
           { href: `/safaris/${parent.slug}`, photo: parent.hero, title: parent.navLabel, meta: "Overview" },
           { href: `/safaris/${sibling.parent}/${sibling.kind}`, photo: sibling.hero, title: sibling.name, meta: "Safari" },
-          ...(other ? [{ href: `/safaris/${other.parent}/${other.kind}`, photo: other.hero, title: other.name, meta: "Safari" }] : []),
+          ...(other ? [{ href: `/safaris/${other.slug}`, photo: other.hero, title: other.navLabel, meta: "Safari" }] : []),
         ]}
       />
     </>

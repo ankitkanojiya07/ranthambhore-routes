@@ -12,7 +12,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "What is sharing and exclusive?",
-    a: "On your booking, you get allotted a government-approved vehicle based on the number of tourists in your group. It is on a sharing basis with other tourists. A driver and a guide also accompany you. If you want an exclusive safari with your own group, we can arrange a private vehicle and expert naturalist at an additional cost.",
+    a: "On your booking, you get allotted a government-approved vehicle based on the number of tourists in your group. It is on a sharing basis with other tourists. A driver and a guide also accompany you. If you want an exclusive safari with your own group, we can arrange a private jeep and expert naturalist at an additional cost.",
   },
   {
     q: "What type of clothes do you suggest for the tour?",

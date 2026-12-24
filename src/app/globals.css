@@ -29,6 +29,9 @@
   --color-umber: #1f1b16;
   /* Toasted sand for the footer: white, white/85 and sand text all pass AA on it */
   --color-toast: #785f3d;
+  /* Place colours: dhok-forest green for dark feature sections, ochre for highlights */
+  --color-forest: #24332a;
+  --color-ochre: #c08a3e;
 
   --text-display: clamp(2.75rem, 1.5rem + 4.6vw, 6rem);
   --text-display--line-height: 1.02;
@@ -149,6 +152,16 @@
       border-color 0.3s var(--ease-out-soft);
     white-space: nowrap;
   }
+  /* Small phones: a long label wraps onto two lines instead of pushing the page sideways */
+  @media (max-width: 26rem) {
+    .btn {
+      max-width: 100%;
+      padding-inline: 1.25rem;
+      letter-spacing: 0.16em;
+      text-align: center;
+      white-space: normal;
+    }
+  }
   .btn-brand {
     background: var(--color-brand);
     color: var(--color-ink);
@@ -236,6 +249,48 @@
     transform: scale(1.04);
   }
 
+  /*
+   * Photo grid whose columns all end on the same line. Gallery.tsx works out each tile's
+   * position for the three breakpoints; the gap is padding inside each tile.
+   */
+  .level-grid {
+    --half-gap: 0.375rem;
+    position: relative;
+    margin: calc(var(--half-gap) * -1);
+    aspect-ratio: var(--ratio-sm);
+  }
+  .level-grid > li {
+    position: absolute;
+    left: var(--x-sm);
+    top: var(--y-sm);
+    width: var(--w-sm);
+    height: var(--h-sm);
+    padding: var(--half-gap);
+  }
+  @media (min-width: 768px) {
+    .level-grid {
+      --half-gap: 0.5rem;
+      aspect-ratio: var(--ratio-md);
+    }
+    .level-grid > li {
+      left: var(--x-md);
+      top: var(--y-md);
+      width: var(--w-md);
+      height: var(--h-md);
+    }
+  }
+  @media (min-width: 1280px) {
+    .level-grid {
+      aspect-ratio: var(--ratio-xl);
+    }
+    .level-grid > li {
+      left: var(--x-xl);
+      top: var(--y-xl);
+      width: var(--w-xl);
+      height: var(--h-xl);
+    }
+  }
+
   /* Long-form article typography (markdown output) */
   .prose-rr {
     color: var(--color-ink-2);
@@ -270,6 +325,7 @@
     color: var(--color-ink);
   }
   .prose-rr a {
+    overflow-wrap: anywhere;
     color: var(--color-brand-ink);
     text-decoration: underline;
     text-decoration-thickness: 1px;

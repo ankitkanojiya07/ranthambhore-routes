@@ -73,6 +73,11 @@ export const photos = {
   tigerStalking: p("ads-000097365", 2400, 1597, "Tiger stalking through dry grass"),
   sandgrouse: p("as-00000141", 2400, 1594, "Painted sandgrouse resting on the ground"),
   tigerOnRuins: p("as-000004817", 2400, 1600, "Tiger resting on old stone ruins beside a carved pillar"),
+  chambalBoat: p("chambal-river-safari", 1920, 1080, "Crocodile basking on a sandbank as a safari boat passes on the Chambal River"),
+  tigersAtRuins: p("61a0130-2", 2029, 1378, "Two tigers beside a lake below old stone ruins in Ranthambore"),
+  regencyDusk: p("amp-rr-336", 2400, 1600, "Ranthambore Regency lit up at dusk among palm trees"),
+  tigerRestingTrack: p("61a1789", 2400, 2008, "Tiger resting on a sandy forest track, looking at the camera"),
+  leopardOnRock: p("61a7899", 2400, 2008, "Leopard sitting on a rock in dry forest"),
 } satisfies Record<string, Photo>;
 
 export type PhotoId = keyof typeof photos;
@@ -90,16 +95,14 @@ const stay = (slug: string, files: [string, number, number, string][]): Photo[] 
 
 export const stayPhotos = {
   "ranthambore-regency": stay("ranthambore-regency", [
-    ["4", 1024, 683, "Swimming pool and sun loungers at Ranthambore Regency"],
-    ["1", 960, 768, "Entrance lobby of Ranthambore Regency"],
-    ["5", 1024, 683, "Guest room at Ranthambore Regency"],
-    ["10", 1024, 683, "Lounge at Ranthambore Regency"],
-    ["3", 1024, 683, "Double-height lounge with wooden floors at Ranthambore Regency"],
-    ["2", 1024, 422, "Twin room with garden view at Ranthambore Regency"],
-    ["6", 1024, 420, "Reception lounge at Ranthambore Regency"],
-    ["7", 1024, 817, "Buffet restaurant at Ranthambore Regency"],
-    ["9", 1024, 683, "Dining hall at Ranthambore Regency"],
-    ["8", 1024, 683, "Bathroom at Ranthambore Regency"],
+    ["rr-66", 2400, 1600, "Garden path leading to a shaded veranda at Ranthambore Regency"],
+    ["rr-22", 2400, 1600, "Restaurant tables set for a meal at Ranthambore Regency"],
+    ["rr-33", 2400, 1600, "Swimming pool, lawn and sun loungers at Ranthambore Regency"],
+    ["rr-44", 2400, 1600, "Guest room with a tiger picture and arched window at Ranthambore Regency"],
+    ["rr-55", 2400, 1600, "Bed with a patterned wooden headboard at Ranthambore Regency"],
+    ["rr-3", 1600, 1067, "Spacious lounge with sofas and a library corner at Ranthambore Regency"],
+    ["rr-8", 1600, 1067, "Courtyard and room verandas at Ranthambore Regency"],
+    ["rr-333", 2400, 1350, "Ranthambore Regency lit up at dusk among palm trees"],
   ]),
   "heritage-haveli": stay("heritage-haveli", [
     ["2", 1600, 1059, "Heritage Haveli lit up at dusk among the trees"],

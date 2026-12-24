@@ -1,10 +1,10 @@
 import type { PhotoId } from "./photos";
 
-export type SectionPage = { slug: string; href: string; title: string; blurb: string; photo: PhotoId };
+export type SectionPage = { slug: string; href: string; title: string; blurb: string; photo: PhotoId; position?: string };
 
 // Order here drives the hub grids and the previous / next links.
 export const ranthamborePages: SectionPage[] = [
-  { slug: "wildlife", href: "/ranthambore/wildlife", title: "Wildlife of Ranthambore", blurb: "Tigers, leopards, sloth bears, reptiles and birds — 37 species profiled.", photo: "leopard" },
+  { slug: "wildlife", href: "/ranthambore/wildlife", title: "Wildlife of Ranthambore", blurb: "Tigers, leopards, sloth bears, reptiles and birds — 37 species profiled.", photo: "tigerRestingTrack", position: "50% 85%" },
   { slug: "flora-and-fauna", href: "/ranthambore/flora-and-fauna", title: "Flora & Fauna", blurb: "The dry deciduous forest and the animals that depend on it.", photo: "banyanTree" },
   { slug: "geography", href: "/ranthambore/geography", title: "Geography", blurb: "Where the Aravalli and Vindhya ranges meet — hills, lakes and rivers.", photo: "rockyHills" },
   { slug: "fort", href: "/ranthambore/fort", title: "Ranthambore Fort", blurb: "A 10th-century hill fort and UNESCO World Heritage Site above the park.", photo: "chhatriLight" },

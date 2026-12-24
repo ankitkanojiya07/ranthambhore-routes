@@ -87,7 +87,7 @@ export function HeroSlideshow({ slides, action }: { slides: Slide[]; action?: Re
 
       {/* Bottom bar: action on the left; slide controls on the right, on one line */}
       <div className="absolute inset-x-0 bottom-0 z-10 text-white">
-        <div className="container-x flex flex-col-reverse items-stretch gap-6 pb-24 md:flex-row md:items-center md:justify-between md:gap-10 md:pb-10">
+        <div className="container-x flex flex-col-reverse items-stretch gap-6 pb-24 md:flex-row md:items-center md:justify-between md:gap-10 lg:pb-10">
           <div>{action}</div>
           {/* On large screens, keep clear of the floating WhatsApp button (right 1.5rem, 3.5rem wide) */}
           <div className="flex min-w-0 items-center justify-end gap-6 lg:mr-[max(0px,calc(6rem-max(0px,(100vw-84rem)/2)-min(4vw,3rem)))]">

@@ -8,7 +8,7 @@ import { safaris, safariVariants } from "@/data/safaris";
 export const metadata: Metadata = {
   title: "Ranthambore Safaris — Jeep, Canter & Chambal Boat Safari",
   description:
-    "Choose your Ranthambore safari: an open-top jeep for up to six, an elevated canter for groups, private or shared, or a boat safari on the Chambal River.",
+    "Choose your Ranthambore safari: a private or shared open-top jeep for up to six, a shared canter with elevated seating, or a boat safari on the Chambal River.",
   alternates: { canonical: "/safaris" },
 };
 
@@ -54,11 +54,11 @@ export default function SafarisHub() {
       <section className="bg-cream py-24 md:py-32">
         <div className="container-x">
           <SectionHeading
-            eyebrow="Private or shared"
-            title="Have the vehicle to yourselves — or share the adventure"
-            text="Private safaris reserve the whole vehicle for your group; shared safaris are the budget-friendly way to explore the same zones with the same expert guides."
+            eyebrow="Jeep safari: private or shared"
+            title="Have the jeep to yourselves — or share the adventure"
+            text="A private jeep is reserved for your group alone; a shared jeep is the budget-friendly way to explore the same zones with the same expert guides."
           />
-          <div className="mt-14 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid gap-x-8 sm:grid-cols-2">
             {safariVariants.map((v) => (
               <LinkTile
                 key={`${v.parent}-${v.kind}`}

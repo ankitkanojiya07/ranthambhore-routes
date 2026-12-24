@@ -146,7 +146,7 @@ export const safaris: Safari[] = [
     navLabel: "Canter Safari",
     seoTitle: "Ranthambore Canter Safari — Elevated Open-Sided Safari",
     description:
-      "A Ranthambore canter safari gives groups and families elevated, open-sided views of the park. Private and shared canter safaris arranged by Ranthambore Routes.",
+      "A Ranthambore canter safari gives groups and families elevated, open-sided views of the park. Canters are always shared with other guests — arranged by Ranthambore Routes.",
     kicker: "Unmatched Safari Experience",
     heading: "The Ultimate Canter Safari Experience in Ranthambore",
     tagline:
@@ -156,13 +156,14 @@ export const safaris: Safari[] = [
     art: "canterWatercolour",
     facts: [
       { label: "Vehicle", value: "Open-sided canter" },
-      { label: "Seating", value: "Elevated, larger groups" },
+      { label: "Seating", value: "Elevated, always shared" },
       { label: "Duration", value: "About 3–3.5 hours" },
       { label: "Sessions", value: "Morning & afternoon" },
     ],
     intro: [
       "A Canter Safari in Ranthambore is a popular way to explore the wilderness of Ranthambore National Park in an open-sided safari vehicle designed to accommodate multiple visitors. The elevated seating provides a broad view of the park’s forests, lakes, grasslands, and diverse wildlife.",
       "At Ranthambore Routes, we help travellers arrange their Ranthambore Canter Safari, offering an exciting opportunity to explore the natural beauty of the park and search for the famous Bengal tiger in its natural habitat.",
+      "Canter safaris are always shared: you book seats and travel with other wildlife lovers, which makes the canter a practical, budget-friendly choice for solo travellers, couples and groups. If you would like a vehicle to yourselves, choose a private jeep safari.",
     ],
     advantages: {
       title: "Canter Safari Advantages",
@@ -210,37 +211,6 @@ export const safaris: Safari[] = [
         },
       ],
     },
-    options: [
-      {
-        kind: "private",
-        title: "Private Canter Safari",
-        summary: "Enjoy Ranthambore at your own pace with a dedicated canter reserved exclusively for your group.",
-        points: [
-          "Entire canter reserved for you",
-          "Ideal for families and couples",
-          "Greater privacy and comfort",
-          "Flexible experience with your group",
-          "Best choice for photographers",
-          "No sharing with unknown guests",
-        ],
-        bestFor: "Families, couples, wildlife photographers & premium travellers",
-        href: "/safaris/canter/private",
-      },
-      {
-        kind: "shared",
-        title: "Shared Canter Safari",
-        summary: "An economical way to experience Ranthambore while sharing the canter with fellow wildlife enthusiasts.",
-        points: [
-          "Budget-friendly option",
-          "Share costs with other travellers",
-          "Meet fellow wildlife lovers",
-          "Same forest zones and guide",
-          "Great for solo travellers",
-        ],
-        bestFor: "Solo travellers, backpackers & budget-conscious visitors",
-        href: "/safaris/canter/shared",
-      },
-    ],
   },
   {
     slug: "chambal-boat",
@@ -284,7 +254,7 @@ export const safaris: Safari[] = [
 ];
 
 export type SafariVariant = {
-  parent: "jeep" | "canter";
+  parent: "jeep";
   kind: "private" | "shared";
   name: string;
   seoTitle: string;
@@ -391,128 +361,6 @@ export const safariVariants: SafariVariant[] = [
         {
           title: "Safe return",
           text: "After approximately 3–3.5 hours of exploration, your shared jeep will complete the safari and return towards the designated exit point. You can leave Ranthambore with memorable wildlife encounters and photographs of your experience.",
-        },
-      ],
-    },
-  },
-  {
-    parent: "canter",
-    kind: "private",
-    name: "Private Canter Safari",
-    seoTitle: "Private Canter Safari in Ranthambore",
-    description:
-      "A private canter safari in Ranthambore — an exclusive open-sided vehicle for families, corporate groups and larger parties, with panoramic elevated views.",
-    heading: "What Is a Private Canter Safari in Ranthambore?",
-    hero: "tigerHills",
-    sideImage: "canterWithTiger",
-    intro: [
-      "A private canter safari in Ranthambore is an exciting way to enjoy the beauty of nature in the forest of Ranthambore National Park through a private open-sided canter. Unlike a shared canter, a private canter is your exclusive vehicle, offering you maximum privacy and space to relax.",
-      "A private canter safari in Ranthambore is the best choice for people who prefer to explore the national park in a more personalised way while enjoying the beauty of the forest, lakes and wildlife of Ranthambore. At Ranthambore Routes, we specialise in private canter safaris for families and large groups who want to enjoy a private tiger safari in Ranthambore.",
-    ],
-    benefits: {
-      title: "Benefits of a Private Canter Safari in Ranthambore",
-      items: [
-        {
-          title: "Exclusive group experience",
-          text: "With a private canter, you can enjoy a royal tour with your friends and family. You don’t need to share the safari experience with fellow tourists as you do on a public safari — so get an incredible view of the forest with your private group.",
-        },
-        {
-          title: "Spacious & comfortable",
-          text: "Not only are canters convenient for a large group, they also have more space than a regular safari jeep. This adventurous vehicle lets you relax while offering you open views of the forest.",
-        },
-        {
-          title: "Excellent wildlife views",
-          text: "The canter’s elevated seating offers you panoramic views of the forest, grasslands, and waterholes. It is the perfect vantage point for spotting wildlife and capturing memorable photographs during your Ranthambore adventure.",
-        },
-        {
-          title: "Ideal for larger groups",
-          text: "A private canter is the perfect choice if you are travelling with a family, a corporate group, or a larger party. Everyone gets to enjoy the safari experience in a vehicle that caters exclusively to your group.",
-        },
-      ],
-    },
-    steps: {
-      title: "Why choose a private canter safari with Ranthambore Routes?",
-      items: [
-        {
-          title: "Departure time",
-          text: "Your safari adventure begins in the morning or afternoon, depending on which safari shift you choose to book. Our team will brief you on the pick-up point and time based on the safari shift you select. You can relax until departure while our drivers take care of the rest.",
-        },
-        {
-          title: "Entering the park",
-          text: "The park is divided into different safari zones to manage traffic and help conserve the delicate ecosystem of this natural forest. On arrival, you will be directed to the gate where you can enter the park. The area you drive through is decided by the forest department. Prepare to enjoy a drive through a forest with historical ruins, lakes, and grasslands!",
-        },
-        {
-          title: "Wildlife tracking",
-          text: "A wildlife safari is an unpredictable expedition, as your expert guide and driver scan the wilderness for animal tracks, unusual sounds or movement, and other signs of wildlife. Each trail has the potential to lead you to Ranthambore’s amazing wildlife.",
-        },
-        {
-          title: "Beyond the tiger",
-          text: "While the Bengal tiger undoubtedly steals the show, Ranthambore National Park offers a diverse array of wildlife. Leopards, sloth bears, sambar, spotted deer, crocodiles, langurs, and various bird species are also commonly seen during these safaris.",
-        },
-        {
-          title: "Safe return",
-          text: "After exploring for about 3–3.5 hours, your private canter will drive you back towards the selected drop-off point. You may leave Ranthambore with incredible wildlife pictures and rich memories from your safari.",
-        },
-      ],
-    },
-  },
-  {
-    parent: "canter",
-    kind: "shared",
-    name: "Shared Canter Safari",
-    seoTitle: "Shared Canter Safari in Ranthambore",
-    description:
-      "A shared canter safari in Ranthambore — an affordable, elevated open-sided safari with other wildlife lovers, ideal for solo travellers and couples.",
-    heading: "What Is a Shared Canter Safari in Ranthambore?",
-    hero: "tigerStalking",
-    sideImage: "canterWithTiger",
-    intro: [
-      "A Shared Canter Safari in Ranthambore is an exciting way to see Ranthambore National Park in an open-top safari canter which you share with other guests. With a larger group capacity, the canter is a practical and affordable choice for travellers who want to see the forests, lakes, and wildlife of Ranthambore.",
-      "At Ranthambore Routes we arrange shared canter safaris for travellers in search of a true and budget-friendly Ranthambore tiger safari.",
-    ],
-    benefits: {
-      title: "Benefits of a Shared Canter Safari in Ranthambore",
-      items: [
-        {
-          title: "Affordable safari experience",
-          text: "An affordable, shared way to experience Ranthambore National Park as an alternative to booking out a private vehicle. It is great for solo travellers, couples and small groups that prefer a budget-friendly wildlife experience.",
-        },
-        {
-          title: "Suits larger groups",
-          text: "The canter has a larger seating capacity, which makes it great for fitting more guests into a single game-viewing vehicle — a great platform to see and enjoy the park while sharing the experience with other wildlife enthusiasts.",
-        },
-        {
-          title: "Wide elevated views",
-          text: "The canter is open and raised, which gives passengers a large view of the environment. This makes it easy to see wildlife, landscapes, birds, and other natural sights during the safari.",
-        },
-        {
-          title: "Social wildlife experience",
-          text: "By sharing a canter, you might meet other travellers and nature lovers. You may have the chance to experience an unexpected tiger encounter or any other wildlife encounter which will make your Ranthambore safari even more special.",
-        },
-      ],
-    },
-    steps: {
-      title: "Why choose a shared canter safari with Ranthambore Routes?",
-      items: [
-        {
-          title: "Convenient pickup",
-          text: "Your safari will start either in the morning or afternoon based on the safari shift you have chosen. Our representative will brief you about the safari and help you get ready for the adventure as we reach the park’s entry point.",
-        },
-        {
-          title: "Park entry & zone allocation",
-          text: "The park has been divided into specific zones to regulate the flow of tourists and to conserve the park’s ecosystem. The forest department allocates the safari zones, and you will be briefed about them on arrival. As you enter Ranthambore National Park, you will witness landscapes of forests, lakes, grasslands, and historical monuments.",
-        },
-        {
-          title: "Wildlife tracking",
-          text: "A wildlife safari is an unpredictable venture, with your guide and driver keeping a lookout for animal tracks, alarm calls, and movement. Every trail promises the chance of wildlife sightings as you travel through the assigned zones spotting Ranthambore’s beautiful fauna.",
-        },
-        {
-          title: "Beyond the tiger",
-          text: "While they undoubtedly steal the show, tigers are certainly not the only animals you can spot in Ranthambore. The park is also home to leopards, sloth bears, sambar deer, spotted deer, crocodiles, langurs, and a wide variety of birds.",
-        },
-        {
-          title: "Safe return",
-          text: "After spending around 3–3.5 hours exploring the wilderness, your shared canter will make its way back to the starting point or near the assigned exit. You can then leave with fond memories and pictures of the incredible wildlife you witnessed during the tour.",
         },
       ],
     },

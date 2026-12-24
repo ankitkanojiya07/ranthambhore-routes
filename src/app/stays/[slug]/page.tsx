@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Gallery } from "@/components/Gallery";
-import { WhatsApp } from "@/components/icons";
+import { Check, WhatsApp } from "@/components/icons";
 import { RelatedRow } from "@/components/sections";
 import { FactsBar, JsonLd, PageHero } from "@/components/ui";
 import { stayPhotos } from "@/data/photos";
@@ -29,6 +29,7 @@ export default async function StayPage({ params }: PageProps<"/stays/[slug]">) {
   const s = getStay((await params).slug);
   if (!s) notFound();
   const imgs = stayPhotos[s.slug];
+  const about = s.about.map((p, i) => <p key={i}>{p}</p>);
 
   return (
     <>
@@ -55,11 +56,27 @@ export default async function StayPage({ params }: PageProps<"/stays/[slug]">) {
           <div>
             <p className="eyebrow">About the property</p>
             <h2 className="mt-3 font-display text-title">About {s.name}</h2>
-            <div className="mt-8 space-y-5 text-lg leading-relaxed text-ink-2">
-              {s.about.map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
-            </div>
+            {s.highlights ? (
+              <>
+                <ul className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-2">
+                  {s.highlights.map((h) => (
+                    <li key={h} className="flex gap-3 bg-paper p-5 leading-snug">
+                      <Check width={18} height={18} className="mt-0.5 shrink-0 text-brand-ink" />
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+                <details className="group mt-8">
+                  <summary className="link-arrow cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                    <span className="group-open:hidden">Read the full description</span>
+                    <span className="hidden group-open:inline">Hide the description</span>
+                  </summary>
+                  <div className="mt-6 space-y-5 text-lg leading-relaxed text-ink-2">{about}</div>
+                </details>
+              </>
+            ) : (
+              <div className="mt-8 space-y-5 text-lg leading-relaxed text-ink-2">{about}</div>
+            )}
           </div>
           <aside>
             <div className="sticky top-28 border-t-2 border-brand bg-cream p-7">
@@ -86,7 +103,7 @@ export default async function StayPage({ params }: PageProps<"/stays/[slug]">) {
           <p className="eyebrow">Gallery</p>
           <h2 className="mt-3 font-display text-title">Our {s.name} gallery</h2>
           <div className="mt-10">
-            <Gallery items={imgs} columns="columns-2 md:columns-3" />
+            <Gallery items={imgs} columns={[2, 3, 3]} />
           </div>
         </div>
       </section>

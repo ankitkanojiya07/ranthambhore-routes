@@ -7,11 +7,20 @@ export type Stay = {
   description: string;
   facts: { label: string; value: string }[];
   about: string[];
+  /** Short facts drawn from the description, shown as an at-a-glance list. */
+  highlights?: string[];
 };
 
 export const stays: Stay[] = [
   {
     slug: "ranthambore-regency",
+    highlights: [
+      "75 rooms, from Standard Rooms to Suites",
+      "8 km from the city centre",
+      "Children aged 2–5 stay free",
+      "Swimming pool",
+      "Check-in 2:00 PM · check-out 11:00 AM",
+    ],
     name: "Ranthambore Regency",
     label: "Flagship Retreat",
     line: "The luxury of Ranthambore’s iconic safari gates.",
@@ -20,7 +29,7 @@ export const stays: Stay[] = [
       "Ranthambhor Regency is a 4-star hotel in Ranthambore with 72 rooms, a pool and a generous child policy. Book your stay with Ranthambore Routes.",
     facts: [
       { label: "Category", value: "4-star hotel" },
-      { label: "Rooms", value: "72" },
+      { label: "Rooms", value: "75" },
       { label: "Check-in", value: "2:00 PM" },
       { label: "Check-out", value: "11:00 AM" },
       { label: "Children 2–5", value: "Stay free" },
@@ -29,7 +38,7 @@ export const stays: Stay[] = [
     about: [
       "Nestled in the heart of Ranthambore, India, Ranthambhor Regency Hotel offers an exquisite blend of luxury, comfort, and convenience. This 4-star hotel is the perfect choice for both leisure and business travellers seeking a memorable stay in this enchanting city.",
       "Conveniently located just 8 kilometres away from the bustling city centre, Ranthambhor Regency Hotel provides a peaceful oasis amidst the vibrant surroundings. With its serene ambiance and lush greenery, guests can escape the hustle and bustle of city life while still enjoying easy access to all the attractions and landmarks that Ranthambore has to offer.",
-      "With a total of 72 well-appointed rooms, Ranthambhor Regency Hotel ensures a comfortable and relaxing stay for every guest. Each room is thoughtfully designed and elegantly furnished, providing a harmonious blend of modern amenities and traditional Indian decor. Whether you choose a cosy Standard Room or indulge in the luxurious comforts of a Suite, you can expect utmost comfort and convenience throughout your stay.",
+      "With a total of 75 well-appointed rooms, Ranthambhor Regency Hotel ensures a comfortable and relaxing stay for every guest. Each room is thoughtfully designed and elegantly furnished, providing a harmonious blend of modern amenities and traditional Indian decor. Whether you choose a cosy Standard Room or indulge in the luxurious comforts of a Suite, you can expect utmost comfort and convenience throughout your stay.",
       "Check-in at Ranthambhor Regency Hotel begins at 02:00 PM, allowing you to settle in and start your vacation at your own pace. The hotel’s warm and welcoming staff will be there to assist you with any queries or requests, ensuring a seamless check-in experience. Check-out time is until 11:00 AM, giving you ample time to enjoy a leisurely breakfast or pack your bags before bidding farewell to this enchanting hotel.",
       "Families travelling with young children will be delighted to know that Ranthambhor Regency Hotel offers a generous child policy. Children between the ages of 2 to 5 can stay free of charge, making it an ideal choice for a family getaway. The hotel’s spacious and comfortable rooms provide a cosy retreat for both adults and children, ensuring a memorable and enjoyable stay for the whole family.",
       "Experience the epitome of luxury and comfort at Ranthambhor Regency Hotel. Whether you’re exploring the majestic Ranthambore National Park or simply seeking a tranquil escape, this hotel offers the perfect blend of convenience, elegance, and warm hospitality. Book your stay at Ranthambhor Regency Hotel and create unforgettable memories in the heart of Ranthambore, India.",
@@ -37,6 +46,14 @@ export const stays: Stay[] = [
   },
   {
     slug: "heritage-haveli",
+    highlights: [
+      "4 km from the safari gates for Zones 1–5",
+      "26 Heritage Deluxe Rooms, 10 Luxury Cottages and 4 Regal Suites",
+      "Outdoor pool and traditional wellness centre",
+      "Nightly Rajasthani folk music on the lawns",
+      "Open-air multi-cuisine kitchen and fireplace lounge",
+      "6 km from Sawai Madhopur station",
+    ],
     name: "Heritage Haveli",
     label: "Heritage Escape",
     line: "Timeless heritage blended with modern comfort.",
@@ -59,6 +76,14 @@ export const stays: Stay[] = [
   },
   {
     slug: "bagh-palace",
+    highlights: [
+      "1.3 km from the safari gates for Zones 1–5",
+      "60 rooms and suites, some with private plunge pools",
+      "Pool, 24-hour fitness centre and Ayurvedic spa",
+      "Live folk music, dance and bonfires in the evening",
+      "Multi-cuisine restaurant, lounge bar and 24/7 room service",
+      "9.7 km from Sawai Madhopur Junction",
+    ],
     name: "Bagh Palace",
     label: "Royal Sanctuary",
     line: "Royal elegance surrounded by pristine wilderness.",
@@ -81,6 +106,14 @@ export const stays: Stay[] = [
   },
   {
     slug: "aangan-resort",
+    highlights: [
+      "8.5 km from the safari gates for Zones 1–5",
+      "Private pool villas and luxury tents",
+      "Swimming pool and full-service spa",
+      "Evening bonfires and garden lawns",
+      "Vegetarian buffets and international dishes",
+      "24-hour front desk and concierge",
+    ],
     name: "Aangan Resort",
     label: "Boutique Haven",
     line: "Peaceful stays inspired by nature’s tranquillity.",

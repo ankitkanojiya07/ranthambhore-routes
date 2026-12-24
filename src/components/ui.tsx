@@ -19,7 +19,7 @@ export function Breadcrumbs({ items, light = true }: { items: Crumb[]; light?: b
       <nav aria-label="Breadcrumb">
         <ol className={`flex flex-wrap items-center gap-x-2.5 text-[0.68rem] tracking-[0.22em] uppercase ${light ? "text-white/75" : "text-muted"}`}>
           {all.map((c, i) => (
-            <li key={c.href} className="flex items-center gap-2.5">
+            <li key={`${i}-${c.href}`} className="flex items-center gap-2.5">
               {i > 0 && (
                 <span aria-hidden className={`h-px w-3 ${light ? "bg-white/50" : "bg-brand"}`} />
               )}

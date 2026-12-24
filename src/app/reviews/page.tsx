@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Img } from "@/components/Img";
 import { Star } from "@/components/icons";
+import { ReviewExplorer } from "@/components/ReviewExplorer";
 import { PageHero } from "@/components/ui";
 import { guestStories, reviewsIntro, testimonials } from "@/data/reviews";
 
@@ -51,18 +52,8 @@ export default function ReviewsPage() {
         <div className="container-x">
           <p className="eyebrow">Testimonials</p>
           <h2 className="mt-3 font-display text-title">Kind words from our guests</h2>
-          <div className="mt-14 columns-1 gap-10 md:columns-2 xl:columns-3">
-            {testimonials.map((t) => (
-              <figure key={t.name + t.quote.slice(0, 12)} className="mb-12 break-inside-avoid border-t border-brand pt-7">
-                <blockquote className="font-display text-[1.4rem] leading-snug font-light">“{t.quote}”</blockquote>
-                <figcaption className="mt-6">
-                  <span className="block text-[0.72rem] tracking-[0.2em] uppercase">{t.name}</span>
-                  <span className="text-sm text-muted">
-                    {t.role} · {t.country}
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
+          <div className="mt-12">
+            <ReviewExplorer reviews={testimonials} />
           </div>
           <div className="mt-12 text-center">
             <a href={reviewsIntro.googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-dark">

@@ -1,12 +1,54 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type CSSProperties } from "react";
 import type { Photo } from "@/data/photos";
 import { ArrowRight, Cross } from "./icons";
 
-/** Masonry-style photo grid with a keyboard-friendly lightbox. */
-export function Gallery({ items, columns = "columns-2 md:columns-4 xl:columns-5" }: { items: Photo[]; columns?: string }) {
+type Tile = { x: number; y: number; w: number; h: number };
+
+/**
+ * Places photos, in order, into the shortest of `cols` equal-width columns, then scales every
+ * column to one shared height so they all finish on the same line. The small difference is
+ * absorbed by cropping. Tile values are percentages of the grid.
+ */
+function layout(items: Photo[], cols: number): { ratio: number; tiles: Tile[] } {
+  const n = Math.max(1, Math.min(cols, items.length));
+  const heights: number[] = Array(n).fill(0);
+  const placed = items.map((p) => {
+    const col = heights.indexOf(Math.min(...heights));
+    const h = p.height / p.width;
+    const y = heights[col];
+    heights[col] += h;
+    return { col, y, h };
+  });
+  // Geometric mean: shares the cropping between the tall and the short columns.
+  const target = Math.exp(heights.reduce((sum, h) => sum + Math.log(h), 0) / n);
+  return {
+    ratio: n / target,
+    tiles: placed.map(({ col, y, h }) => ({
+      x: (col / n) * 100,
+      y: (y / heights[col]) * 100,
+      w: 100 / n,
+      h: (h / heights[col]) * 100,
+    })),
+  };
+}
+
+const breakpoints = ["sm", "md", "xl"] as const;
+
+/**
+ * Photo grid whose columns all end level, with a keyboard-friendly lightbox.
+ * `columns` is the column count on phones, from 768px and from 1280px.
+ */
+export function Gallery({ items, columns = [2, 4, 5] }: { items: Photo[]; columns?: [number, number, number] }) {
+  const layouts = columns.map((c) => layout(items, c));
+  const gridVars = Object.fromEntries(layouts.map((l, b) => [`--ratio-${breakpoints[b]}`, l.ratio.toFixed(4)])) as CSSProperties;
+  const tileVars = (i: number) =>
+    Object.fromEntries(
+      layouts.flatMap((l, b) => (["x", "y", "w", "h"] as const).map((k) => [`--${k}-${breakpoints[b]}`, `${l.tiles[i][k].toFixed(4)}%`])),
+    ) as CSSProperties;
+
   const [index, setIndex] = useState<number | null>(null);
   const close = useCallback(() => setIndex(null), []);
   const step = useCallback((d: number) => setIndex((i) => (i === null ? i : (i + d + items.length) % items.length)), [items.length]);
@@ -30,22 +72,21 @@ export function Gallery({ items, columns = "columns-2 md:columns-4 xl:columns-5"
 
   return (
     <>
-      <ul className={`${columns} gap-3 md:gap-4`}>
+      <ul className="level-grid" style={gridVars}>
         {items.map((p, i) => (
-          <li key={p.src} className="mb-3 break-inside-avoid md:mb-4">
+          <li key={p.src} style={tileVars(i)}>
             <button
               type="button"
               onClick={() => setIndex(i)}
-              className="group block w-full overflow-hidden bg-sand"
+              className="group relative block size-full overflow-hidden bg-sand"
               aria-label={`Open photo: ${p.alt}`}
             >
               <Image
                 src={p.src}
                 alt={p.alt}
-                width={p.width}
-                height={p.height}
+                fill
                 sizes="(min-width: 1280px) 20vw, (min-width: 768px) 33vw, 50vw"
-                className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.03]"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               />
             </button>
           </li>

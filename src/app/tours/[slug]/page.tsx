@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Img } from "@/components/Img";
+import { BookingSteps } from "@/components/BookingSteps";
+import { GoodToKnow } from "@/components/GoodToKnow";
+import { RouteMap } from "@/components/RouteMap";
 import { SideEnquiry } from "@/components/SafariBlocks";
 import { Check, Cross, Pin, WhatsApp } from "@/components/icons";
 import { RelatedRow } from "@/components/sections";
@@ -78,6 +80,7 @@ export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
   const t = getTour((await params).slug);
   if (!t) notFound();
   const lastDay = t.itinerary[t.itinerary.length - 1];
+  const places = t.itinerary.flatMap((d) => [d.place, ...(d.stops?.map((s) => s.place) ?? [])]);
   const endPlace = lastDay.stops?.length ? lastDay.stops[lastDay.stops.length - 1].place : lastDay.place;
 
   return (
@@ -113,6 +116,23 @@ export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
         </div>
         <div className="container-x mt-16 grid gap-14 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-20">
           <div>
+            <div className="mb-16 grid items-center gap-8 border border-line bg-cream p-6 sm:grid-cols-[1.1fr_1fr] sm:gap-10 sm:p-8">
+              <RouteMap stops={places} train={t.slug === "ranthambore-train-tour"} />
+              <div>
+                <p className="eyebrow">The route</p>
+                <ol className="mt-4 border-t border-line">
+                  {[...new Set(places)].map((place, i) => (
+                    <li key={place} className="flex items-baseline gap-4 border-b border-line py-3">
+                      <span className="font-display text-xl text-brand-ink">{i + 1}</span>
+                      <span className="font-display text-[1.45rem] leading-tight">{place}</span>
+                      <span className="ml-auto text-sm whitespace-nowrap text-muted">
+                        Day {t.itinerary.filter((d) => d.place === place || d.stops?.some((s) => s.place === place)).map((d) => d.day).join(", ")}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
             <p className="eyebrow">Day by day</p>
             <h2 className="mt-3 font-display text-title">Your itinerary</h2>
             <ol className="mt-12">
@@ -188,20 +208,13 @@ export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
             </div>
           </div>
           <div>
-            <SideEnquiry photo={t.gallery[0]} label={t.name} />
+            <SideEnquiry photo={t.sideImage} label={t.name} />
           </div>
         </div>
       </section>
 
-      <section className="pb-20 md:pb-28">
-        <div className="container-x grid grid-cols-3 gap-3 md:gap-5">
-          {t.gallery.map((g) => (
-            <div key={g} className="relative aspect-square overflow-hidden md:aspect-[3/2]">
-              <Img photo={g} fill sizes="33vw" />
-            </div>
-          ))}
-        </div>
-      </section>
+      <BookingSteps />
+      <GoodToKnow />
 
       <RelatedRow
         eyebrow="Curated itineraries"

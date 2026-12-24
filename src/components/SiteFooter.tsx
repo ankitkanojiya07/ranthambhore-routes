@@ -1,11 +1,16 @@
 import Link from "next/link";
 import { footerNav, site, whatsappLink } from "@/data/site";
 import { Mail, Phone, Pin, SocialIcon, WhatsApp } from "./icons";
+import { Img } from "./Img";
 import { Logo } from "./Logo";
 
 export function SiteFooter() {
   return (
-    <footer className="on-dark bg-toast text-white/85">
+    <footer className="on-dark relative isolate overflow-hidden bg-umber text-white/85">
+      {/* Background photo under a dark veil, so the text stays readable */}
+      <Img photo="tigersRearing" alt="" fill sizes="(min-width: 1024px) 100vw, 300vw" position="54% 50%" className="-z-20" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[rgb(16_14_11/0.68)]" />
+
       {/* Closing invitation */}
       <div className="border-b border-white/20">
         <div className="container-x grid items-end gap-10 py-20 md:py-24 lg:grid-cols-[1.4fr_1fr] lg:gap-20">

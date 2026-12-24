@@ -17,7 +17,8 @@ export type Tour = {
   duration: string;
   cardImage: PhotoId;
   hero: PhotoId;
-  gallery: PhotoId[];
+  /** Photo on the enquiry card beside the itinerary. */
+  sideImage: PhotoId;
   seoTitle: string;
   description: string;
   summary: string;
@@ -60,7 +61,7 @@ export const tours: Tour[] = [
     duration: "8 Days",
     cardImage: "tigerOnRuins",
     hero: "tigerOnRuins",
-    gallery: ["tigerLakeHills", "jeepWithTigers", "langursAtFort"],
+    sideImage: "tigerLakeHills",
     seoTitle: "Golden Triangle Tour with Ranthambore — 8-Day Itinerary",
     description:
       "Delhi, Agra, Ranthambore and Jaipur in eight days: the Taj Mahal at sunrise, Fatehpur Sikri, two tiger safaris in Ranthambore National Park and the forts of Jaipur.",
@@ -197,9 +198,9 @@ export const tours: Tour[] = [
     name: "One Day Ranthambore Jungle Adventure",
     route: "Jaipur · Ranthambore · Jaipur",
     duration: "1 Day",
-    cardImage: "twoTigersWalking",
-    hero: "twoTigersWalking",
-    gallery: ["slothBears", "chitalGolden", "leopard"],
+    cardImage: "tigersAtRuins",
+    hero: "tigersAtRuins",
+    sideImage: "slothBears",
     seoTitle: "One Day Ranthambore Jungle Adventure from Jaipur",
     description:
       "A day trip from Jaipur to Ranthambore: hotel pickup, a scenic 2.5-hour drive, a 3.5-hour afternoon safari by Gypsy or Canter, and an evening drive back to Jaipur.",
@@ -246,9 +247,9 @@ export const tours: Tour[] = [
     name: "Ranthambore Luxury & Wellness Retreat",
     route: "Ranthambore",
     duration: "2 Nights / 3 Days",
-    cardImage: "twoTigersTrack",
-    hero: "twoTigersTrack",
-    gallery: ["lakePavilion", "tigerCubs", "lakeSunset"],
+    cardImage: "tigerUnderTree",
+    hero: "tigerUnderTree",
+    sideImage: "lakePavilion",
     seoTitle: "Ranthambore Luxury & Wellness Retreat — 2 Nights / 3 Days",
     description:
       "Three unhurried days in Ranthambore: a 5-star wildlife resort, Ayurvedic spa, an exclusive private Gypsy game drive with a naturalist, folk music and private Rajasthani dining.",
@@ -297,9 +298,9 @@ export const tours: Tour[] = [
     name: "Ranthambore Train Tour",
     route: "Delhi · Ranthambore · Delhi by train",
     duration: "2 Nights / 3 Days",
-    cardImage: "twoTigersRest",
-    hero: "twoTigersRest",
-    gallery: ["fortMusician", "jeepsAndTigers", "tigerDrinking"],
+    cardImage: "tigerProfile",
+    hero: "tigerProfile",
+    sideImage: "fortMusician",
     seoTitle: "Ranthambore Train Tour from Delhi — 2 Nights / 3 Days",
     description:
       "Take the express train from New Delhi to Sawai Madhopur for three safaris in Ranthambore National Park and a guided visit to Ranthambore Fort, then return by train.",

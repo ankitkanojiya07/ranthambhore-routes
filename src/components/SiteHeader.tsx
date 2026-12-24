@@ -4,8 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { mainNav, site, whatsappLink } from "@/data/site";
-import { ArrowRight, ChevronDown, Cross, Mail, Menu, Phone, WhatsApp } from "./icons";
-import { Img } from "./Img";
+import { ChevronDown, Cross, Mail, Menu, Phone, WhatsApp } from "./icons";
 import { Logo } from "./Logo";
 
 const extraLinks = [
@@ -20,7 +19,7 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
-  // Desktop menu panel currently shown (hover or keyboard focus).
+  // Desktop dropdown currently shown (hover or keyboard focus).
   const [panel, setPanel] = useState<string | null>(null);
 
   useEffect(() => {
@@ -50,7 +49,7 @@ export function SiteHeader() {
     return () => document.removeEventListener("keydown", onKey);
   }, [panel]);
 
-  const solid = scrolled || open || panel !== null;
+  const solid = scrolled || open;
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
@@ -58,7 +57,6 @@ export function SiteHeader() {
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color] duration-500 ${
         solid ? "bg-paper text-ink shadow-[0_1px_0_var(--color-line)]" : "photo-shade-top text-white"
       }`}
-      onMouseLeave={() => setPanel(null)}
     >
       {/* Utility bar: location and direct contact, shown only at the top of the page on desktop */}
       <div
@@ -97,80 +95,84 @@ export function SiteHeader() {
           <ul className="flex h-full items-stretch">
             {mainNav.map((g) => {
               const shown = panel === g.label;
+              const lit = shown || isActive(g.href);
               return (
                 <li
                   key={g.label}
-                  className="flex"
-                  onMouseEnter={() => setPanel(g.links.length > 0 ? g.label : null)}
-                  onFocus={() => setPanel(g.links.length > 0 ? g.label : null)}
+                  className="relative flex"
+                  onMouseEnter={() => setPanel(g.label)}
+                  onMouseLeave={() => setPanel(null)}
+                  onFocus={() => setPanel(g.label)}
                   onBlur={(e) => {
                     if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPanel(null);
                   }}
                 >
                   <Link
                     href={g.href}
+                    aria-current={pathname === g.href ? "page" : undefined}
                     aria-expanded={g.links.length > 0 ? shown : undefined}
+                    onClick={() => setPanel(null)}
                     className={`relative flex items-center gap-1.5 px-2.5 text-[0.72rem] font-medium tracking-[0.14em] whitespace-nowrap uppercase transition-colors xl:px-4 xl:tracking-[0.18em] ${
-                      isActive(g.href) || shown ? (solid ? "text-brand-ink" : "text-brand-light") : solid ? "hover:text-brand-ink" : "hover:text-brand-light"
+                      lit ? (solid ? "text-brand-ink" : "text-brand-light") : ""
                     }`}
                   >
                     {g.label}
+                    {/* Arrow marks the tabs that open a list */}
                     {g.links.length > 0 && (
-                      <ChevronDown width={12} height={12} className={`opacity-60 transition-transform duration-300 ${shown ? "rotate-180" : ""}`} />
+                      <ChevronDown
+                        width={16}
+                        height={16}
+                        className={`shrink-0 transition-transform duration-300 [&_path]:[stroke-width:2.25] ${shown ? "rotate-180" : ""}`}
+                      />
                     )}
                     <span
                       aria-hidden
-                      className={`absolute inset-x-2.5 bottom-0 h-px bg-brand transition-transform duration-300 xl:inset-x-4 ${
-                        shown || isActive(g.href) ? "scale-x-100" : "scale-x-0"
+                      className={`absolute inset-x-2.5 bottom-[1.35rem] h-0.5 bg-current transition-transform duration-300 xl:inset-x-4 ${
+                        lit ? "scale-x-100" : "scale-x-0"
                       }`}
                     />
                   </Link>
 
+                  {/* Page names only */}
                   {g.links.length > 0 && (
-                    <div
-                      className={`absolute inset-x-0 top-full border-t border-line bg-paper text-ink shadow-[0_30px_60px_-30px_rgb(42_37_31/0.35)] transition-[opacity,visibility,translate] duration-300 ${
-                        shown ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
+                    <ul
+                      className={`absolute top-full left-0 min-w-56 border border-line bg-paper py-2 text-ink shadow-[0_20px_40px_-20px_rgb(42_37_31/0.35)] transition-[opacity,visibility] duration-200 ${
+                        shown ? "visible opacity-100" : "invisible opacity-0"
                       }`}
                     >
-                      <div className="container-x grid grid-cols-[1fr_1.4fr_1fr] gap-14 py-12">
-                        <div>
-                          <p className="eyebrow">{g.label}</p>
-                          <p className="mt-4 font-display text-[1.9rem] leading-tight">{g.intro}</p>
-                          <div className="mt-8 border-t border-line pt-6 text-sm text-muted">
-                            <p>Speak to a safari expert</p>
-                            <a href={site.phoneHref} className="mt-1 block font-display text-2xl text-ink hover:text-brand-ink">
-                              {site.phone}
-                            </a>
-                          </div>
-                        </div>
-                        <ul className={`grid content-start gap-x-10 ${g.links.length > 4 ? "grid-cols-2" : ""}`}>
-                          {g.links.map((l) => (
-                            <li key={l.href}>
-                              <Link
-                                href={l.href}
-                                className={`group/link block border-b border-line py-3.5 transition-colors hover:border-brand ${pathname === l.href ? "text-brand-ink" : ""}`}
-                              >
-                                <span className="flex items-center justify-between gap-3 text-[0.98rem]">
-                                  {l.label}
-                                  <ArrowRight width={14} height={14} className="text-brand-ink opacity-0 transition-[opacity,translate] group-hover/link:translate-x-1 group-hover/link:opacity-100" />
-                                </span>
-                                {l.note && <span className="mt-0.5 block text-xs text-muted">{l.note}</span>}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                        {g.photo && (
-                          <Link href={g.href} className="group block">
-                            <div className="img-zoom relative aspect-[4/3] overflow-hidden bg-sand">
-                              <Img photo={g.photo} fill sizes="25vw" />
-                            </div>
-                            <span className="link-arrow mt-5">
-                              Explore all {g.label.toLowerCase()} <ArrowRight width={15} height={15} />
-                            </span>
+                      {g.links.map((l) => (
+                        <li key={l.href}>
+                          <Link
+                            href={l.href}
+                            onClick={() => setPanel(null)}
+                            className={`flex items-center gap-2 px-5 py-2.5 text-[0.95rem] whitespace-nowrap transition-colors hover:bg-sand hover:text-brand-ink ${
+                              pathname === l.href ? "text-brand-ink" : ""
+                            }`}
+                          >
+                            {l.label}
+                            {l.children && <ChevronDown width={15} height={15} className="[&_path]:[stroke-width:2.25]" />}
                           </Link>
-                        )}
-                      </div>
-                    </div>
+                          {l.children && (
+                            <ul className="pb-1">
+                              {l.children.map((c) => (
+                                <li key={c.href}>
+                                  <Link
+                                    href={c.href}
+                                    onClick={() => setPanel(null)}
+                                    className={`block py-1.5 pr-5 pl-9 text-sm whitespace-nowrap transition-colors hover:bg-sand hover:text-brand-ink ${
+                                      pathname === c.href ? "text-brand-ink" : "text-muted"
+                                    }`}
+                                  >
+                                    {c.label}
+                                    <span className="sr-only"> {l.label}</span>
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
                   )}
                 </li>
               );
@@ -223,7 +225,7 @@ export function SiteHeader() {
                         aria-label={`Show ${g.label} pages`}
                         onClick={() => setOpenGroup(expanded ? null : g.label)}
                       >
-                        <ChevronDown className={`transition-transform ${expanded ? "rotate-180" : ""}`} />
+                        <ChevronDown width={24} height={24} className={`transition-transform [&_path]:[stroke-width:2.25] ${expanded ? "rotate-180" : ""}`} />
                       </button>
                     )}
                   </div>
@@ -231,9 +233,22 @@ export function SiteHeader() {
                     <ul className="border-l border-brand pb-4 pl-4">
                       {g.links.map((l) => (
                         <li key={l.href}>
-                          <Link href={l.href} className="block py-2 text-muted hover:text-ink">
+                          <Link href={l.href} className="flex items-center gap-2 py-2 text-muted hover:text-ink">
                             {l.label}
+                            {l.children && <ChevronDown width={15} height={15} className="[&_path]:[stroke-width:2.25]" />}
                           </Link>
+                          {l.children && (
+                            <ul className="mb-1 ml-1 border-l border-line pl-4">
+                              {l.children.map((c) => (
+                                <li key={c.href}>
+                                  <Link href={c.href} className="block py-2 text-sm text-muted hover:text-ink">
+                                    {c.label}
+                                    <span className="sr-only"> {l.label}</span>
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
                         </li>
                       ))}
                     </ul>
